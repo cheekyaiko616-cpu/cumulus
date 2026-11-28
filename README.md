@@ -149,6 +149,7 @@ GitHub Pages でそのまま公開できる（ビルド不要）。記録はこ�
   - `--report` をつけると、ファイル数・行数・重複・未使用の数を出す
 
 ## 見た目のルール
+- **ページ自体は動かさない**：`html` は `overflow: hidden`・`overscroll-behavior: none`、`body` は `position: fixed`（`inset: 0`）で、動くのは `main`（と下から出る画面）の中だけ。ヘッダーを触って引いても動かないよう、`header` は `touch-action: none`（`css/base.css`）
 - **絵文字は使わない**。印や絵は、`index.html` の先頭にある SVG のスプライト（`<symbol id="i-…">`）に独自のイラストとして描き、`<svg class="…-ic" aria-hidden="true" focusable="false"><use href="#i-…"/></svg>` で置く（使わなかった日 `i-saved`、カード引き落とし `i-card`、投資 `i-up`）
 - イラストは、平らな塗り＋深い緑の線だけ（影・グラデーション・動きはなし）。色は `css/base.css` の `--ill-*` の変数だけで決め、明るい設定・暗い設定の両方に値を書く。外部の画像・通信は使わない
 - **アプリ内の説明文は最小限**：操作に必要なもの（エラー・警告・カード番号などを入れないでという注意・空の状態の一言）だけを置く。使い方や仕組みの説明は、アプリではなくこの README に書く

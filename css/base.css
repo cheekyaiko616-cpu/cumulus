@@ -43,8 +43,9 @@
 /* ===== 全体の土台 ===== */
 /* 拡大は使わない：ピンチ・ダブルタップの拡大を止める（index.html の viewport と、main.js の gesturestart も同じ目的） */
 * { box-sizing: border-box; touch-action: pan-x pan-y; }
-html, body { height: 100%; }
-body { margin: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--fs-m); font-weight: var(--fw-regular); line-height: var(--lh); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* 画面全体（ヘッダーごと）が上下に動かないよう、ページ自体は動かさない。動くのは main の中だけ。iPhoneは、overflow を隠すだけでは指で引っ張るとページが跳ねるため、固定して、跳ね返りも止める */
+html { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; width: 100%; height: 100%; overscroll-behavior: none; margin: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--fs-m); font-weight: var(--fw-regular); line-height: var(--lh); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [hidden] { display: none !important; }
 button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }   /* 部品の文字も、ブラウザ既定ではなく、ここで決めた書体にそろえる */
 button { cursor: pointer; }
@@ -55,7 +56,7 @@ button { cursor: pointer; }
 .col { max-width: 520px; margin: 0 auto; }
 
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
-header { flex-shrink: 0; z-index: 5; background: var(--band); color: #fff; padding-block: 6px 8px; }
+header { touch-action: none; flex-shrink: 0; z-index: 5; background: var(--band); color: #fff; padding-block: 6px 8px; }
 header .col { display: flex; flex-direction: column; gap: 2px; }
 /* 上の段：アプリ名（すべての画面で表示） */
 .brand { font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: var(--lh-num); letter-spacing: var(--ls-wide); opacity: .82; }
