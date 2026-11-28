@@ -31,7 +31,7 @@
 .hint { font-size: var(--fs-s); color: var(--muted); margin: 4px 0 0; }
 .grp-note { margin: -6px 4px 0; }
 
-nav.tabs { flex-shrink: 0; z-index: 6; background: var(--surface); border-top: 1px solid var(--border); padding-top: 6px; padding-bottom: 6px; }
+nav.tabs { flex-shrink: 0; z-index: 6; background: var(--surface); border-top: 1px solid var(--border); padding-top: 6px; padding-bottom: 12px; }   /* 下の余白を6px広げ、タブを少し上げる */
 nav.tabs .col { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
 nav.tabs button { border: 0; background: transparent; border-radius: var(--r-m); min-height: 48px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
 nav.tabs button[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
