@@ -60,9 +60,16 @@ header .col { display: flex; flex-direction: column; gap: 2px; }
 /* 上の段：アプリ名（すべての画面で表示） */
 .brand { font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: var(--lh-num); letter-spacing: var(--ls-wide); opacity: .82; }
 /* 下の段：画面ごとの操作 */
-.hrow { display: flex; align-items: center; gap: 8px; min-height: var(--tap); }
+.hrow { display: flex; align-items: center; gap: 6px; min-height: var(--tap); }
 .hbtn { width: var(--tap); height: var(--tap); border: 0; border-radius: var(--r-m); background: rgba(255,255,255,.16); color: #fff; font-size: var(--fs-xl); line-height: 1; font-weight: var(--fw-bold); flex-shrink: 0; }
 .sp { margin-left: auto; }
+.hrow .pill { padding-inline: 10px; }
+@media (max-width: 359px) { .hrow { flex-wrap: wrap; } }   /* 幅の狭い端末では、はみ出さず2段に折り返す */
+.hrow .pill, .hrow .ghost { white-space: nowrap; flex-shrink: 0; }   /* ボタンが増えても、年月・「今日」が2行にならないようにする */
+.hbtn .hic { width: 22px; height: 22px; }
+.hbtn.busy .hic { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hbtn.busy .hic { animation: none; opacity: .5; } }
 .pill .caret { font-size: var(--fs-s); margin-left: 6px; }
 .pill { background: #fff; color: #174f42; border: 0; border-radius: var(--r-m); padding: 5px 12px; min-height: var(--tap); font-weight: var(--fw-bold); font-size: var(--fs-l); }
 .ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.8); border-radius: var(--r-m); padding: 3px 12px; min-height: var(--tap); font-weight: var(--fw-bold); font-size: var(--fs-m); }

@@ -67,6 +67,19 @@ async function runMail(manual) {
     persist(); renderMail();
   } finally { mailBusy = false; $("mailRun").disabled = false; }
 }
+// ホーム画面の更新ボタン：メールの利用明細を今すぐ確認する（30分あけの決まりを待たずに、押したときだけ）。結果は一言で知らせる
+async function refreshHome() {
+  if (mailBusy) return;
+  if (!mailReady()) return toast("メール連携が未設定です。設定で連携できます");
+  const btn = $("refreshBtn"), before = state.entries.length;
+  btn.classList.add("busy"); btn.disabled = true;
+  try {
+    await runMail(false);
+    if (state.mail.lastNote === "前回は取得できませんでした") toast("取得できませんでした。通信を確認してください");
+    else if (state.entries.length === before && !mailPending) toast("新しい利用明細はありません");
+  } finally { btn.classList.remove("busy"); btn.disabled = false; }
+}
+$("refreshBtn").onclick = refreshHome;
 function autoMail() {
   if (!mailReady() || mailBlocked || document.hidden) return;
   if (navigator.onLine === false || (navigator.connection && navigator.connection.saveData)) return;     // 通信できないとき・データ節約中は、通信しない
